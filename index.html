@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library - Aqlli Kutubxona</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sarlavha va navigatsiya -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>Smart Library</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active"><i class="fas fa-home"></i> Bosh sahifa</a>
+                <a href="#catalog"><i class="fas fa-book"></i> Katalog</a>
+                <a href="#categories"><i class="fas fa-list"></i> Toifalar</a>
+                <a href="#new"><i class="fas fa-star"></i> Yangi kitoblar</a>
+                <a href="#contact"><i class="fas fa-envelope"></i> Aloqa</a>
+            </div>
+            <div class="user-actions">
+                <button class="btn-login" id="loginBtn"><i class="fas fa-user"></i> Kirish</button>
+                <button class="btn-register" id="registerBtn">Ro'yxatdan o'tish</button>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Asosiy qism -->
+    <main>
+        <!-- Qidiruv qismi -->
+        <section class="search-section" id="home">
+            <div class="search-container">
+                <h2>O'zingizga yoqadigan kitobni toping</h2>
+                <p>1 milliondan ortiq kitoblar, jurnallar, ilmiy maqolalar va boshqa resurslar</p>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Kitob nomi, muallif yoki mavzu bo'yicha qidiring...">
+                    <button id="searchBtn"><i class="fas fa-search"></i> Qidirish</button>
+                </div>
+                <div class="search-filters">
+                    <select id="categoryFilter">
+                        <option value="all">Barcha toifalar</option>
+                        <option value="fiction">Badiiy adabiyot</option>
+                        <option value="science">Ilmiy adabiyot</option>
+                        <option value="history">Tarix</option>
+                        <option value="technology">Texnologiya</option>
+                        <option value="biography">Biografiya</option>
+                    </select>
+                    <select id="yearFilter">
+                        <option value="all">Barcha yillar</option>
+                        <option value="2023">2023 va undan keyin</option>
+                        <option value="2020">2020-2022</option>
+                        <option value="2010">2010-2019</option>
+                        <option value="2000">2000-2009</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kitoblar statistikasi -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <i class="fas fa-book"></i>
+                    <h3>250,000+</h3>
+                    <p>Kitoblar</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3>5,000+</h3>
+                    <p>Faol foydalanuvchilar</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>5,000+</h3>
+                    <p>Jurnallar</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-download"></i>
+                    <h3>1 million+</h3>
+                    <p>Yuklab olishlar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mashhur kitoblar -->
+        <section class="featured-books" id="catalog">
+            <div class="section-header">
+                <h2>Mashhur Kitoblar</h2>
+                <p>Bu oyda eng ko'p o'qilgan kitoblar</p>
+            </div>
+            <div class="books-container" id="featuredBooks">
+                <!-- Kitoblar JavaScript orqali yuklanadi -->
+            </div>
+        </section>
+
+        <!-- Yangi kitoblar -->
+        <section class="new-books" id="new">
+            <div class="section-header">
+                <h2>Yangi Kitoblar</h2>
+                <p>Yaqinda qo'shilgan yangi kitoblar</p>
+            </div>
+            <div class="books-container" id="newBooks">
+                <!-- Kitoblar JavaScript orqali yuklanadi -->
+            </div>
+        </section>
+
+        <!-- Toifalar -->
+        <section class="categories-section" id="categories">
+            <div class="section-header">
+                <h2>Kitob Toifalari</h2>
+                <p>O'zingizga yoqadigan janrni tanlang</p>
+            </div>
+            <div class="categories-container">
+                <div class="category-card" data-category="fiction">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Badiiy adabiyot</h3>
+                    <p>5,000+ kitob</p>
+                </div>
+                <div class="category-card" data-category="science">
+                    <i class="fas fa-flask"></i>
+                    <h3>Ilmiy adabiyot</h3>
+                    <p>8,000+ kitob</p>
+                </div>
+                <div class="category-card" data-category="history">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Tarix</h3>
+                    <p>2,500+ kitob</p>
+                </div>
+                <div class="category-card" data-category="technology">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Texnologiya</h3>
+                    <p>9,800+ kitob</p>
+                </div>
+                <div class="category-card" data-category="biography">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Biografiya</h3>
+                    <p>7,200+ kitob</p>
+                </div>
+                <div class="category-card" data-category="children">
+                    <i class="fas fa-child"></i>
+                    <h3>Bolalar adabiyoti</h3>
+                    <p>15,000+ kitob</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kitobni ko'rish modali -->
+        <div class="modal" id="bookModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-body" id="modalBody">
+                    <!-- Kitob ma'lumotlari JavaScript orqali yuklanadi -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Login/Ro'yxatdan o'tish modali -->
+        <div class="modal" id="authModal">
+            <div class="modal-content auth-modal">
+                <span class="close-modal">&times;</span>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Kirish</button>
+                    <button class="auth-tab" data-tab="register">Ro'yxatdan o'tish</button>
+                </div>
+                <div class="auth-form" id="loginForm">
+                    <h3>Hisobingizga kiring</h3>
+                    <div class="form-group">
+                        <label for="loginEmail">Elektron pochta</label>
+                        <input type="email" id="loginEmail" placeholder="example@mail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Parol</label>
+                        <input type="password" id="loginPassword" placeholder="Parolingizni kiriting">
+                    </div>
+                    <button class="btn-submit" id="submitLogin">Kirish</button>
+                    <div class="auth-footer">
+                        <p>Hisobingiz yo'qmi? <a href="#" id="switchToRegister">Ro'yxatdan o'ting</a></p>
+                    </div>
+                </div>
+                <div class="auth-form hidden" id="registerForm">
+                    <h3>Yangi hisob yarating</h3>
+                    <div class="form-group">
+                        <label for="registerName">Ism</label>
+                        <input type="text" id="registerName" placeholder="Ismingizni kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Elektron pochta</label>
+                        <input type="email" id="registerEmail" placeholder="example@mail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Parol</label>
+                        <input type="password" id="registerPassword" placeholder="Kamida 8 ta belgi">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Parolni tasdiqlang</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="Parolni takrorlang">
+                    </div>
+                    <button class="btn-submit" id="submitRegister">Ro'yxatdan o'tish</button>
+                    <div class="auth-footer">
+                        <p>Allaqachon hisobingiz bormi? <a href="#" id="switchToLogin">Kirish</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h2>Smart Library</h2>
+                </div>
+                <p>Eng yirik raqamli kutubxona platformasi. Har qanday joydan, har qanday vaqtda bilim oling.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Tez havolalar</h3>
+                <ul>
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#catalog">Kitoblar katalogi</a></li>
+                    <li><a href="#categories">Toifalar</a></li>
+                    <li><a href="#new">Yangi kitoblar</a></li>
+                    <li><a href="#">Ko'p beriladigan savollar</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Aloqa ma'lumotlari</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Toshkent shahar, Yunusobod tumani</li>
+                    <li><i class="fas fa-phone"></i> +998 90 123 45 67</li>
+                    <li><i class="fas fa-envelope"></i> info@smartlibrary.uz</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Yangiliklar obunasi</h3>
+                <p>Yangi kitoblar va yangiliklardan xabardor bo'ling</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Elektron pochtangiz">
+                    <button>Obuna bo'lish</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Smart Library. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript fayllari -->
+    <script src="script.js"></script>
+</body>
+</html>
